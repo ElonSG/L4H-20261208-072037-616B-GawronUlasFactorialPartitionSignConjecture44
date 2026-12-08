@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-072037-616B-GawronUlasFactorialPartitionSignConjecture44",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer m ≥ 2, let U_m = {j! : 1 ≤ j ≤ m}. For every integer 0 ≤ k ≤ m−2, eventually (−1)^⌊(n+1)/2⌋ S(U_m,k,n) ≥ 0. For every integer k ≥ m−1, eventually (−1)^n S(U_m,k,n) ≥ 0.",
+          "title": "Gawron–Ulas Conjecture 4.4 on eventual signs of weighted factorial-part partitions (arXiv v1)",
+          "value": "The conjecture tests how factorial part sizes and moment order control the eventual sign of a weighted partition count."
+        },
+        "zh": {
+          "statement": "对每个整数 m ≥ 2，取 U_m = {j! : 1 ≤ j ≤ m}。对每个整数 0 ≤ k ≤ m−2，当 n 充分大时，(−1)^⌊(n+1)/2⌋ S(U_m,k,n) ≥ 0。对每个整数 k ≥ m−1，当 n 充分大时，(−1)^n S(U_m,k,n) ≥ 0。",
+          "title": "Gawron–Ulas 关于阶乘部件加权分拆和最终符号的猜想 4.4（arXiv 初版）",
+          "value": "该猜想研究阶乘部件与权重的幂次怎样影响分拆加权和的最终符号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Filip Gawron",
+          "Maciej Ulas"
+        ],
+        "locator": "arXiv:2202.05221v1, Conjecture 4.4, p. 11",
+        "path": "README.md",
+        "prior_credit": "The conjecture is due to Filip Gawron and Maciej Ulas. The trureturing formalization refutes its second inequality at m = 3 and k = 2 for arbitrarily large n. This target follows the first arXiv version.",
+        "revision": "21086209915fd473742b6a9b8025c5eb5928f2cc",
+        "sha256": "260a524f3bedcc3d6c9f9726ffe8e34ea2db5475cbea4aa129300e82368e450a"
+      },
+      "state": "preparing",
+      "target_digest": "229d9d8345087433ebd52af5a2bedc871821989da22d83789d4afa2ac7f10389"
+    }
+  }
 }
