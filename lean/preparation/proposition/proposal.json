@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "let U_m = {j! : 1 ≤ j ≤ m}.",
+      "id": "factorials",
+      "lean_fragment": "{a | ∃ i : ℕ, 1 ≤ i ∧ i ≤ m ∧ a = i.factorial}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "counts unordered partitions of n into exactly i positive parts from A, with repeated parts allowed.",
+      "id": "partitions",
+      "lean_fragment": "Nat.card {p : Nat.Partition n // (∀ a ∈ p.parts, a ∈ A) ∧ p.parts.card = i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(A,k,n) = ∑_{i=0}^n (−1)^i i^k c(A,i,n).",
+      "id": "sum",
+      "lean_fragment": "∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ i * (i : ℤ) ^ k * (c A i n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer 0 ≤ k ≤ m−2, eventually (−1)^⌊(n+1)/2⌋ S(U_m,k,n) ≥ 0.",
+      "id": "lower",
+      "lean_fragment": "∀ k : ℕ, k ≤ m - 2 → ∃ N : ℕ, ∀ n ≥ N, 0 ≤ (-1 : ℤ) ^ ((n + 1) / 2) * S (U m) k n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer k ≥ m−1, eventually (−1)^n S(U_m,k,n) ≥ 0.",
+      "id": "upper",
+      "lean_fragment": "∀ k : ℕ, m - 1 ≤ k → ∃ N : ℕ, ∀ n ≥ N, 0 ≤ (-1 : ℤ) ^ n * S (U m) k n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-21086209915fd473742b6a9b8025c5eb5928f2cc",
+  "reading": {
+    "en": {
+      "contribution": "Both inequalities and their independent eventual thresholds are retained. The exponent in the first sign is the floor of (n+1)/2. The formal target states the displayed inequalities from Conjecture 4.4.",
+      "credit": "The conjecture is due to Filip Gawron and Maciej Ulas. The trureturing formalization refutes its second inequality at m = 3 and k = 2 for arbitrarily large n. This target follows the first arXiv version.",
+      "motivation": "The conjecture tests how factorial part sizes and moment order control the eventual sign of a weighted partition count.",
+      "statement": "For each integer m ≥ 2, let U_m = {j! : 1 ≤ j ≤ m}. For every integer 0 ≤ k ≤ m−2, eventually (−1)^⌊(n+1)/2⌋ S(U_m,k,n) ≥ 0. For every integer k ≥ m−1, eventually (−1)^n S(U_m,k,n) ≥ 0.",
+      "title": "Gawron–Ulas Conjecture 4.4 on eventual signs of weighted factorial-part partitions (arXiv v1)"
+    },
+    "zh": {
+      "contribution": "形式命题保留原文两个不等式，每组 m 和 k 单独选取阈值。第一个符号的指数为 (n+1)/2 的下取整。",
+      "credit": "Filip Gawron 和 Maciej Ulas 提出此猜想。trureturing 的形式化在 m = 3、k = 2 时对任意大的 n 给出违反第二个不等式的实例。本题依据 arXiv 初版。",
+      "motivation": "该猜想研究阶乘部件与权重的幂次怎样影响分拆加权和的最终符号。",
+      "statement": "对每个整数 m ≥ 2，取 U_m = {j! : 1 ≤ j ≤ m}。对每个整数 0 ≤ k ≤ m−2，当 n 充分大时，(−1)^⌊(n+1)/2⌋ S(U_m,k,n) ≥ 0。对每个整数 k ≥ m−1，当 n 充分大时，(−1)^n S(U_m,k,n) ≥ 0。",
+      "title": "Gawron–Ulas 关于阶乘部件加权分拆和最终符号的猜想 4.4（arXiv 初版）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-072037-616B-GawronUlasFactorialPartitionSignConjecture44",
+  "review_scope": {
+    "boundary_cases": "At m=2 the first range contains k=0 and the second starts at k=1. The partition of zero has no parts. The case i=0,k=0 uses the integer power convention 0^0=1.",
+    "correspondence": {
+      "conclusion": "For every integer 0 ≤ k ≤ m−2, eventually (−1)^⌊(n+1)/2⌋ S(U_m,k,n) ≥ 0. For every integer k ≥ m−1, eventually (−1)^n S(U_m,k,n) ≥ 0.",
+      "correspondence": "Both inequalities and their independent eventual thresholds are retained. The exponent in the first sign is the floor of (n+1)/2. The formal target states the displayed inequalities from Conjecture 4.4.",
+      "definitions": "The integer c(A,i,n) counts unordered partitions of n into exactly i positive parts from A, with repeated parts allowed. Set S(A,k,n) = ∑_{i=0}^n (−1)^i i^k c(A,i,n). The variable n ranges over the nonnegative integers, with 0^0 = 1. Each threshold may depend on m and k.",
+      "hypotheses": "m, k and n are natural numbers, with m at least 2. Each disjoint k-range independently quantifies a threshold N after choosing m and k.",
+      "reviewer": "site-review-MIAvMit0wNiAqT8A2KvYL22PNURWZuEkcvvSLPESv-Y",
+      "scope": "Both inequalities and their independent eventual thresholds are retained. The exponent in the first sign is the floor of (n+1)/2. The formal target states the displayed inequalities from Conjecture 4.4.",
+      "source_statement": "For each integer m ≥ 2, let U_m = {j! : 1 ≤ j ≤ m}. For every integer 0 ≤ k ≤ m−2, eventually (−1)^⌊(n+1)/2⌋ S(U_m,k,n) ≥ 0. For every integer k ≥ m−1, eventually (−1)^n S(U_m,k,n) ≥ 0."
+    },
+    "dependencies": "Nat.Partition stores positive parts as a multiset. Nat.card counts the finite subtype of qualifying partitions. The weighted sum takes values in the integers.",
+    "domains": "m, k and n are natural numbers, with m at least 2. Each disjoint k-range independently quantifies a threshold N after choosing m and k.",
+    "nonvacuity": "At m=2 the first range contains k=0 and the second starts at k=1. The partition of zero has no parts. The case i=0,k=0 uses the integer power convention 0^0=1.",
+    "preparer": "site-publication-21086209915fd473742b6a9b8025c5eb5928f2cc",
+    "reviewer": "site-review-MIAvMit0wNiAqT8A2KvYL22PNURWZuEkcvvSLPESv-Y",
+    "source_sha256": "260a524f3bedcc3d6c9f9726ffe8e34ea2db5475cbea4aa129300e82368e450a",
+    "target_digest": "229d9d8345087433ebd52af5a2bedc871821989da22d83789d4afa2ac7f10389"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Filip Gawron",
+      "Maciej Ulas"
+    ],
+    "locator": "arXiv:2202.05221v1, Conjecture 4.4, p. 11",
+    "path": "README.md",
+    "prior_credit": "The conjecture is due to Filip Gawron and Maciej Ulas. The trureturing formalization refutes its second inequality at m = 3 and k = 2 for arbitrarily large n. This target follows the first arXiv version.",
+    "revision": "21086209915fd473742b6a9b8025c5eb5928f2cc",
+    "sha256": "260a524f3bedcc3d6c9f9726ffe8e34ea2db5475cbea4aa129300e82368e450a"
+  },
+  "source_digest": "260a524f3bedcc3d6c9f9726ffe8e34ea2db5475cbea4aa129300e82368e450a",
+  "sources": {
+    "README.md": {
+      "sha256": "260a524f3bedcc3d6c9f9726ffe8e34ea2db5475cbea4aa129300e82368e450a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet c (A : Set ℕ) (i n : ℕ) : ℕ :=\n  Nat.card {p : Nat.Partition n // (∀ a ∈ p.parts, a ∈ A) ∧ p.parts.card = i}\nlet S (A : Set ℕ) (k n : ℕ) : ℤ :=\n  ∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ i * (i : ℤ) ^ k * (c A i n : ℤ)\nlet U (m : ℕ) : Set ℕ := {a | ∃ i : ℕ, 1 ≤ i ∧ i ≤ m ∧ a = i.factorial}\n∀ m : ℕ, 2 ≤ m →\n  (∀ k : ℕ, k ≤ m - 2 → ∃ N : ℕ, ∀ n ≥ N, 0 ≤ (-1 : ℤ) ^ ((n + 1) / 2) * S (U m) k n) ∧\n  (∀ k : ℕ, m - 1 ≤ k → ∃ N : ℕ, ∀ n ≥ N, 0 ≤ (-1 : ℤ) ^ n * S (U m) k n)\n)\n",
+    "state": "preparing",
+    "target_digest": "229d9d8345087433ebd52af5a2bedc871821989da22d83789d4afa2ac7f10389"
+  },
+  "target_id": "proposition"
+}
