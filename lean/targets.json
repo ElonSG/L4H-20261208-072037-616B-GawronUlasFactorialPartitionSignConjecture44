@@ -24,6 +24,30 @@
           "value": "该猜想研究阶乘部件与权重的幂次怎样影响分拆加权和的最终符号。"
         }
       },
+      "review": {
+        "boundary_cases": "At m=2 the first range contains k=0 and the second starts at k=1. The partition of zero has no parts. The case i=0,k=0 uses the integer power convention 0^0=1.",
+        "correspondence": {
+          "conclusion": "For every integer 0 ≤ k ≤ m−2, eventually (−1)^⌊(n+1)/2⌋ S(U_m,k,n) ≥ 0. For every integer k ≥ m−1, eventually (−1)^n S(U_m,k,n) ≥ 0.",
+          "correspondence": "Both inequalities and their independent eventual thresholds are retained. The exponent in the first sign is the floor of (n+1)/2. The formal target states the displayed inequalities from Conjecture 4.4.",
+          "definitions": "The integer c(A,i,n) counts unordered partitions of n into exactly i positive parts from A, with repeated parts allowed. Set S(A,k,n) = ∑_{i=0}^n (−1)^i i^k c(A,i,n). The variable n ranges over the nonnegative integers, with 0^0 = 1. Each threshold may depend on m and k.",
+          "hypotheses": "m, k and n are natural numbers, with m at least 2. Each disjoint k-range independently quantifies a threshold N after choosing m and k.",
+          "reviewer": "site-review-MIAvMit0wNiAqT8A2KvYL22PNURWZuEkcvvSLPESv-Y",
+          "scope": "Both inequalities and their independent eventual thresholds are retained. The exponent in the first sign is the floor of (n+1)/2. The formal target states the displayed inequalities from Conjecture 4.4.",
+          "source_statement": "For each integer m ≥ 2, let U_m = {j! : 1 ≤ j ≤ m}. For every integer 0 ≤ k ≤ m−2, eventually (−1)^⌊(n+1)/2⌋ S(U_m,k,n) ≥ 0. For every integer k ≥ m−1, eventually (−1)^n S(U_m,k,n) ≥ 0."
+        },
+        "dependencies": "Nat.Partition stores positive parts as a multiset. Nat.card counts the finite subtype of qualifying partitions. The weighted sum takes values in the integers.",
+        "domains": "m, k and n are natural numbers, with m at least 2. Each disjoint k-range independently quantifies a threshold N after choosing m and k.",
+        "evidence": {
+          "audit_sha256": "3e83c73d401fb843d40c0a10e262541d4bcd34cc64fcf65f7c99b2cf94dc6545",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3c8aadc3233512ecf27220618a7b30ae94ecce431b73ba02fabda404b897ef79"
+        },
+        "nonvacuity": "At m=2 the first range contains k=0 and the second starts at k=1. The partition of zero has no parts. The case i=0,k=0 uses the integer power convention 0^0=1.",
+        "preparer": "site-publication-21086209915fd473742b6a9b8025c5eb5928f2cc",
+        "reviewer": "site-review-MIAvMit0wNiAqT8A2KvYL22PNURWZuEkcvvSLPESv-Y",
+        "source_sha256": "260a524f3bedcc3d6c9f9726ffe8e34ea2db5475cbea4aa129300e82368e450a",
+        "target_digest": "229d9d8345087433ebd52af5a2bedc871821989da22d83789d4afa2ac7f10389"
+      },
       "source": {
         "authors": [
           "Filip Gawron",
@@ -35,7 +59,7 @@
         "revision": "21086209915fd473742b6a9b8025c5eb5928f2cc",
         "sha256": "260a524f3bedcc3d6c9f9726ffe8e34ea2db5475cbea4aa129300e82368e450a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "229d9d8345087433ebd52af5a2bedc871821989da22d83789d4afa2ac7f10389"
     }
   }

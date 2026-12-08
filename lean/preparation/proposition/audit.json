@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=2 the set has the two parts 1 and 2.",
+      "clause": "factorials",
+      "conclusion": "U(m) contains precisely the allowed factorials.",
+      "definitions": "Existential membership in the set U takes the factorial of every index in this interval.",
+      "dependencies": "Nat.factorial and ordinary membership of sets.",
+      "hypotheses": "Each factorial is indexed by an integer j between 1 and m inclusive.",
+      "nonvacuity": "At m=3 the allowed parts are 1, 2 and 6.",
+      "quantifiers": "For each integer m at least two.",
+      "scope_and_credit": "Gawron and Ulas, arXiv v1, Conjecture 4.4, page 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The partition of zero has zero parts and contributes to c(A,0,0).",
+      "clause": "partitions",
+      "conclusion": "The count is invariant under permutation of the parts and retains repeated parts.",
+      "definitions": "Nat.Partition uses multisets of positive parts. The finite subtype counted by Nat.card selects the same elements as filtering the full finset of partitions in the reference.",
+      "dependencies": "Nat.Partition and multisets encode the equivalence by order on page 1.",
+      "hypotheses": "Every part is positive, belongs to A and the sum of the parts is n.",
+      "nonvacuity": "For n=2 and A containing 1 and 2, both [2] and [1,1] occur in their respective size classes.",
+      "quantifiers": "Count all partitions of n of size i for each pair of natural numbers i,n.",
+      "scope_and_credit": "Definitions on pages 1 and 2 of the v1 paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=i=0 the factor i^k is 1. The endpoint n occurs for the partition into ones.",
+      "clause": "sum",
+      "conclusion": "The sum has the sign and weighting from the paper.",
+      "definitions": "Finset.range (n+1) includes both endpoints; the integer weight is (-1)^i times i^k.",
+      "dependencies": "Finite integer sum, ordinary integer powers and cast of c.",
+      "hypotheses": "Weights are integers and k is nonnegative.",
+      "nonvacuity": "At U(3), k=2, enumerating multiplicities of 1, 2, and 6 gives S(38)=-176.",
+      "quantifiers": "For each n and each moment order k, sum over all i from zero through n.",
+      "scope_and_credit": "Definition of the weighted sum in the preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed. No separate least-period claim is encoded by the nonnegative inequality.",
+      "clause": "lower",
+      "conclusion": "Multiplication by the prescribed sign gives a nonnegative integer eventually.",
+      "definitions": "Integer division of natural numbers (n+1)/2 is the floor.",
+      "dependencies": "Natural powers of integer −1 and the signed weighted count.",
+      "hypotheses": "k is a natural number. The threshold can depend on m and k.",
+      "nonvacuity": "At m=2 the branch includes k=0.",
+      "quantifiers": "For every m≥2 and k≤m−2, choose a threshold; then quantify over all n at least that threshold.",
+      "scope_and_credit": "First displayed sign condition of Conjecture 4.4, arXiv v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case k=m−1 is included. Finite counterexamples alone would not rule out an eventual bound.",
+      "clause": "upper",
+      "conclusion": "The second nonnegative sign condition is conjoined with the first one.",
+      "definitions": "The sign factor is (-1)^n with natural exponent n.",
+      "dependencies": "The reference theorem negates the whole conjunction using its second branch.",
+      "hypotheses": "All n from the chosen threshold onwards must satisfy the inequality.",
+      "nonvacuity": "For m=3, k=2, n=12s+38 each n is even. The fixed proof establishes negative sums for every s.",
+      "quantifiers": "Every m≥2 and k≥m−1 has a separately quantified eventual threshold.",
+      "scope_and_credit": "Second displayed sign condition, v1 page 11. The fixed reference proves no sign failure in the first branch.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3c8aadc3233512ecf27220618a7b30ae94ecce431b73ba02fabda404b897ef79",
+  "repository": "lean4human/L4H-20261208-072037-616B-GawronUlasFactorialPartitionSignConjecture44",
+  "reviewer_operation": "site-review-MIAvMit0wNiAqT8A2KvYL22PNURWZuEkcvvSLPESv-Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the definitions of the partition count and the signed moments and both sign inequalities in arXiv:2202.05221v1. The two independent choices of threshold range over all pairs (m,k). The mention of period four describes the first displayed sign pattern; the target encodes both displayed inequalities without strengthening either to strict positivity. The cited refutation contradicts the second branch for an unbounded family of n.",
+  "source_digest": "260a524f3bedcc3d6c9f9726ffe8e34ea2db5475cbea4aa129300e82368e450a",
+  "target_id": "proposition"
+}
